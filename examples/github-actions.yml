@@ -1,0 +1,17 @@
+# Drop into .github/workflows/ — the deploy job never starts when a
+# required provider is down. Keys come from repository secrets, exported
+# into the environment; preflight.py reads them from there and only there.
+name: deploy-with-preflight
+on: [workflow_dispatch]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PRIMARY_LLM_API_KEY: ${{ secrets.PRIMARY_LLM_API_KEY }}
+      FALLBACK_LLM_API_KEY: ${{ secrets.FALLBACK_LLM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: LLM provider preflight
+        run: python3 preflight.py --config providers.json --require
+      - name: Deploy
+        run: echo "replace with your deploy command — it runs only if the preflight passed"

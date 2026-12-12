@@ -1,0 +1,1 @@
+{"providers":[{"api_key_env":"PRIMARY_LLM_API_KEY","base_url":"https://api.example.com/v1","model":"example-model-large","name":"primary","required":true},{"api_key_env":"FALLBACK_LLM_API_KEY","base_url":"https://gateway.example.com/v1","model":"example-model-small","name":"fallback","required":false}]}
